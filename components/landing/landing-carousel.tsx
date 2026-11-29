@@ -38,9 +38,9 @@ const SLIDES: CulinarySlide[] = [
     category: "Toko roti & kue",
     badge: "Demo interaktif",
     badgeTone: "good",
-    image: "/dapur-sari.webp",
-    imageAlt: "Pembuat roti menata loyang roti di dapur produksi",
-    photoPosition: "50% 42%",
+    image: "/landing/carousel-dapur-sari.png",
+    imageAlt: "Ilustrasi 2D pembuat roti Dapur Sari menata loyang roti hangat di meja kayu bersama tepung dan mentega",
+    photoPosition: "50% 25%",
     headline: "Pemasok tepung utama gagal kirim 25 kg menjelang produksi pagi.",
     disruption: "Tepung hanya tersisa 8 kg di rak; produksi terancam turun 53% menjadi Rp 210.000.",
     mitigation: "Aktifkan 12 pak Pemasok B (premi Rp 12.000) dan prioritaskan 30 Kue kering + 68 Roti.",
@@ -54,9 +54,9 @@ const SLIDES: CulinarySlide[] = [
     category: "Minuman & kopi rumahan",
     badge: "Contoh skenario UMKM",
     badgeTone: "neutral",
-    image: "/landing/carousel-kopi.webp",
-    imageAlt: "Barista kedai kopi Indonesia menuang susu segar ke dalam es kopi susu gula aren di meja kayu",
-    photoPosition: "50% 28%",
+    image: "/landing/carousel-kopi.png",
+    imageAlt: "Ilustrasi 2D barista kedai kopi menuang susu ke segelas es kopi susu gula aren di meja bar kayu",
+    photoPosition: "50% 22%",
     headline: "Kiriman susu segar dan sirup gula aren terlambat dua hari.",
     disruption: "Menu kopi susu andalan terhenti sementara stok biji kopi dan gelas masih penuh.",
     mitigation: "Hitung batas pembelian susu UHT cadangan yang tetap menguntungkan setelah selisih harga.",
@@ -70,9 +70,9 @@ const SLIDES: CulinarySlide[] = [
     category: "Camilan & makanan beku",
     badge: "Contoh skenario UMKM",
     badgeTone: "neutral",
-    image: "/landing/carousel-dimsum.webp",
-    imageAlt: "Kukusan bambu berisi dimsum dan siomay hangat di samping bahan kulit pangsit dan kotak kraft",
-    photoPosition: "50% 14%",
+    image: "/landing/carousel-dimsum.png",
+    imageAlt: "Ilustrasi 2D pemilik usaha dimsum melipat pangsit di samping kukusan bambu dimsum hangat dan kotak kraft",
+    photoPosition: "50% 20%",
     headline: "Pasokan udang kupas dan kulit pangsit menipis sebelum batch produksi.",
     disruption: "Pesanan paket reseller terancam tertunda karena bahan isian utama bergantung satu pemasok.",
     mitigation: "Optimalkan komposisi produksi dimsum ayam dan udang berdasarkan resep (BOM) & stok.",
@@ -86,9 +86,9 @@ const SLIDES: CulinarySlide[] = [
     category: "Jajanan & pesanan akhir pekan",
     badge: "Contoh skenario UMKM",
     badgeTone: "neutral",
-    image: "/landing/carousel-martabak.webp",
-    imageAlt: "Martabak manis hangat bertabur coklat dan keju di papan kayu bersama mentega dan bahan adonan",
-    photoPosition: "50% 42%",
+    image: "/landing/carousel-martabak.png",
+    imageAlt: "Ilustrasi 2D gerai martabak manis coklat keju hangat di talenan kayu bersama bahan adonan dan mentega",
+    photoPosition: "50% 28%",
     headline: "Permintaan akhir pekan melonjak saat stok mentega utama terbatas.",
     disruption: "Pembelian mentega eceran mendadak bisa menggerus margin bila jumlah paket tidak dihitung.",
     mitigation: "Simulasikan biaya premi mentega cadangan versus kontribusi tiap varian rasa.",
@@ -245,8 +245,8 @@ export function LandingCarousel() {
                 <Image
                   src={slide.image}
                   alt={slide.imageAlt}
-                  width={960}
-                  height={720}
+                  width={1200}
+                  height={896}
                   unoptimized
                   loading="eager"
                   className="carousel-photo"

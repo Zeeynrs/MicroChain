@@ -30,8 +30,8 @@ const spotlightModules = [
     title: "Jaringan Pasok Interaktif",
     description:
       "Visualisasikan seluruh alur dari pemasok, bahan baku, hingga produk jadi dalam satu layar. Titik rawan sumber tunggal langsung terlihat sebelum masalah terjadi.",
-    image: "/landing/modul-1-jaringan.webp",
-    imageAlt: "Bahan baku tepung terigu, gula, mentega, peti kirim kayu, serta roti dan kue kering di meja dapur produksi",
+    image: "/landing/modul-1-jaringan.png",
+    imageAlt: "Ilustrasi 2D bahan baku tepung terigu, gula, mentega, peti kirim kayu, serta roti dan kue kering di meja dapur produksi",
     bullets: [
       "Graf interaktif Pemasok ke Bahan lalu Produk di layar lebar, otomatis berubah menjadi daftar rapi di ponsel (< 640px).",
       "Penandaan otomatis bahan sumber tunggal (single-supplier) beserta status pemasok cadangan.",
@@ -45,8 +45,8 @@ const spotlightModules = [
     title: "Simulator Gangguan & Rencana Produksi",
     description:
       "Uji skenario Normal, Pemasok Utama Gagal, keterlambatan kirim, hingga aktivasi pemasok alternatif. Perhitungan dijalankan solver optimasi bilangan bulat (MILP) di server.",
-    image: "/landing/modul-2-simulator.webp",
-    imageAlt: "Pemilik usaha roti memeriksa kotak penyimpanan tepung yang mulai menipis di samping rak bahan dan loyang adonan",
+    image: "/landing/modul-2-simulator.png",
+    imageAlt: "Ilustrasi 2D pemilik usaha roti memeriksa stok tepung di wadah kayu sambil memegang papan rencana produksi",
     bullets: [
       "Menghasilkan jumlah produksi bulat per produk yang memaksimalkan kontribusi bersih dari stok tersedia.",
       "Menghitung kebutuhan paket pemasok alternatif, biaya premi tambahan, serta sisa bahan baku tiap menu.",
@@ -62,8 +62,8 @@ const secondaryModules = [
     title: "Perbandingan 3 Skenario & Margin Pulih",
     description:
       "Lihat dampak finansial gangguan dan manfaat mitigasi dalam satu perbandingan berdampingan—lengkap dalam Rupiah maupun persentase.",
-    image: "/landing/modul-3-perbandingan.webp",
-    imageAlt: "Loyang roti dan kue kering siap jual di meja kayu dengan pengiriman paket tepung cadangan di latar dapur",
+    image: "/landing/modul-3-perbandingan.png",
+    imageAlt: "Ilustrasi 2D pemasok cadangan menyerahkan paket tepung ke pemilik toko roti di meja berisi roti dan kue kering",
     bullets: [
       "Bandingkan Normal, Pemasok Gagal, dan Mitigasi Aktif dalam satu tabel dan grafik kontribusi.",
       "Ukur kontribusi yang hilang akibat gangguan serta persentase pemulihan bersih setelah premi.",
@@ -76,8 +76,8 @@ const secondaryModules = [
     title: "Data Usaha, Penanda Basi & Workspace Pribadi",
     description:
       "Ubah stok, permintaan, resep (BOM), kontribusi, atau kapasitas cadangan kapan saja—baik di mode tamu maupun tersimpan permanen di akun usahamu.",
-    image: "/landing/modul-4-data.webp",
-    imageAlt: "Pemilik usaha roti memperbarui data stok bahan dan rencana produksi di laptop di meja dapur",
+    image: "/landing/modul-4-data.png",
+    imageAlt: "Ilustrasi 2D pemilik usaha roti memperbarui data stok bahan dan grafik rencana produksi di laptop di meja dapur",
     bullets: [
       "Penanda otomatis hasil simulasi basi (stale) setiap kali angka berubah agar keputusan tetap akurat.",
       "Tombol reset instan ke data awal Dapur Sari di mode demo kapan pun dibutuhkan.",
@@ -314,7 +314,7 @@ export default function LandingPage() {
                     src={mod.image}
                     alt={mod.imageAlt}
                     width={1200}
-                    height={900}
+                    height={896}
                     unoptimized
                     loading="eager"
                     className="module-image"
@@ -349,7 +349,7 @@ export default function LandingPage() {
                     src={mod.image}
                     alt={mod.imageAlt}
                     width={1200}
-                    height={900}
+                    height={896}
                     unoptimized
                     loading="eager"
                     className="module-image"

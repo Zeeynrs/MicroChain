@@ -24,8 +24,8 @@ export default function LoginPage() {
         <aside className="auth-visual-col" aria-label="Gambaran ruang kerja MicroChain">
           <figure className="auth-visual-frame">
             <Image
-              src="/login-kitchen.webp"
-              alt="Pemilik usaha roti menyiapkan bahan baku tepung, gula, mentega, dan loyang roti pagi hari di dapur produksi"
+              src="/login-kitchen.png"
+              alt="Ilustrasi dapur roti 2D menampilkan pemilik usaha menata roti di meja kayu bersama tepung, gula, dan mentega"
               fill
               unoptimized
               preload

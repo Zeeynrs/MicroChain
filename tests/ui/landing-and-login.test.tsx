@@ -41,9 +41,32 @@ describe("HomePage (landing)", () => {
     expect(screen.getByRole("link", { name: "Masuk" })).toHaveAttribute("href", "/login");
   });
 
-  it("renders the hero photo asset, the three steps and the footer tagline in Indonesian", () => {
+  it("renders 2D vector cartoon PNG assets across carousel and modules with Indonesian steps and footer", () => {
     const { container } = render(<HomePage />);
-    expect(screen.getByRole("img", { name: /Pembuat roti/ })).toHaveAttribute("src", "/dapur-sari.webp");
+    for (const expectedSrc of [
+      "/landing/carousel-dapur-sari.png",
+      "/landing/carousel-kopi.png",
+      "/landing/carousel-dimsum.png",
+      "/landing/carousel-martabak.png",
+      "/landing/modul-1-jaringan.png",
+      "/landing/modul-2-simulator.png",
+      "/landing/modul-3-perbandingan.png",
+      "/landing/modul-4-data.png",
+    ]) {
+      expect(container.querySelector(`img[src="${expectedSrc}"]`)).toBeInTheDocument();
+    }
+    for (const deletedSrc of [
+      "/dapur-sari.webp",
+      "/landing/carousel-kopi.webp",
+      "/landing/carousel-dimsum.webp",
+      "/landing/carousel-martabak.webp",
+      "/landing/modul-1-jaringan.webp",
+      "/landing/modul-2-simulator.webp",
+      "/landing/modul-3-perbandingan.webp",
+      "/landing/modul-4-data.webp",
+    ]) {
+      expect(container.querySelector(`img[src="${deletedSrc}"]`)).not.toBeInTheDocument();
+    }
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Saat pasokan\s*terganggu,\s*produksi tetap\s*terencana\./);
     for (const title of ["Petakan jaringan pasok", "Uji gangguan pasokan", "Bandingkan rencana produksi"]) {
@@ -100,15 +123,10 @@ describe("HomePage (landing)", () => {
     unmount();
   });
 
-  it("renders the animated hero video background with pause toggle and interactive 4-slide UMKM carousel", async () => {
+  it("renders the 2D vector hero PNG background without human video and interactive 4-slide UMKM carousel", async () => {
     const { container } = render(<HomePage />);
-    const source = container.querySelector("video source");
-    expect(source).toHaveAttribute("src", "/landing/hero-kitchen-bg.mp4");
-    const video = container.querySelector("video");
-    expect(video).toHaveAttribute("poster", "/landing/hero-kitchen-poster.webp");
-
-    const toggle = screen.getByRole("button", { name: /video latar/i });
-    await userEvent.click(toggle);
+    expect(container.querySelector("video")).not.toBeInTheDocument();
+    expect(container.querySelector("img[src='/landing/hero-kitchen-vector.png']")).toBeInTheDocument();
 
     // Carousel navigation switches between Dapur Sari, Kedai Kopi Susu, Dimsum, and Martabak
     expect(screen.getByText("01 / 04")).toBeInTheDocument();
@@ -122,10 +140,11 @@ describe("HomePage (landing)", () => {
 });
 
 describe("LoginPage", () => {
-  it("is a split-screen password login with generated kitchen photo, demo escape hatch, and no Dapur Sari clone promise", () => {
-    render(<LoginPage />);
+  it("is a split-screen password login with 2D vector cartoon PNG illustration, demo escape hatch, and no Dapur Sari clone promise", () => {
+    const { container } = render(<LoginPage />);
     expect(screen.getByRole("heading", { level: 1, name: "Masuk ke workspace" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: /Pemilik usaha roti menyiapkan bahan baku/ })).toHaveAttribute("src", "/login-kitchen.webp");
+    expect(container.querySelector("img[src='/login-kitchen.webp']")).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Ilustrasi dapur roti/ })).toHaveAttribute("src", "/login-kitchen.png");
     expect(screen.getByRole("link", { name: "Buka demo tanpa masuk" })).toHaveAttribute("href", "/dashboard");
     expect(screen.getByText(/Workspace kosong milik Anda/)).toBeInTheDocument();
     expect(screen.queryByText(/Dapur Sari Anda/)).not.toBeInTheDocument();
