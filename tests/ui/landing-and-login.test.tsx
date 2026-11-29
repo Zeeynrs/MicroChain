@@ -123,10 +123,15 @@ describe("HomePage (landing)", () => {
     unmount();
   });
 
-  it("renders the 2D vector hero PNG background without human video and interactive 4-slide UMKM carousel", async () => {
+  it("renders the 2D vector Kok Bisa hero video background with vector PNG poster, pause toggle, and interactive 4-slide UMKM carousel", async () => {
     const { container } = render(<HomePage />);
-    expect(container.querySelector("video")).not.toBeInTheDocument();
-    expect(container.querySelector("img[src='/landing/hero-kitchen-vector.png']")).toBeInTheDocument();
+    const source = container.querySelector("video source");
+    expect(source).toHaveAttribute("src", "/landing/hero-kitchen-bg.mp4");
+    const video = container.querySelector("video");
+    expect(video).toHaveAttribute("poster", "/landing/hero-kitchen-vector.png");
+
+    const toggle = screen.getByRole("button", { name: /video latar/i });
+    await userEvent.click(toggle);
 
     // Carousel navigation switches between Dapur Sari, Kedai Kopi Susu, Dimsum, and Martabak
     expect(screen.getByText("01 / 04")).toBeInTheDocument();
